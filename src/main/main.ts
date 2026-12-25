@@ -696,6 +696,12 @@ export const mainWindow = new MainWindow();
 app
   ?.whenReady()
   .then(() => {
+    // 개발 모드는 node_modules의 Electron.app을 그대로 실행하므로 Dock에 Electron 기본 아이콘이 나온다.
+    // 패키징한 앱과 같은 아이콘이 보이도록 바꿔 둔다. (패키징한 앱은 icon.icns를 쓴다)
+    if (process.platform === 'darwin' && !app.isPackaged) {
+      app.dock?.setIcon(path.join(__dirname, '../../assets/icon-mac.png'));
+    }
+
     mainWindow.createWindow();
     app.on('activate', () => {
       // On macOS it's common to re-create a window in the app when the
